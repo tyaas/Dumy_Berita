@@ -1,0 +1,3367 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Harian Momentum - Informasi Politik dan Pembangunan"
+    />
+    <title>Harian Momentum - Informasi Politik & Pembangunan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --blue: #092f91;
+        --blue-2: #1749b5;
+        --blue-dark: #061f63;
+        --blue-soft: #eaf0ff;
+        --red: #a52a35;
+        --text: #1c2333;
+        --muted: #6b7488;
+        --border: #e3e8f1;
+        --bg: #f3f5f9;
+        --container: 1200px;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 70px;
+      }
+      body {
+        font-family: "DM Sans", sans-serif;
+        color: var(--text);
+        background: var(--bg);
+        line-height: 1.55;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      img {
+        display: block;
+        width: 100%;
+        object-fit: cover;
+        background: var(--blue-soft);
+      }
+      button,
+      input {
+        font: inherit;
+      }
+      ul {
+        list-style: none;
+      }
+      .container {
+        max-width: var(--container);
+        width: calc(100% - 40px);
+        margin: auto;
+      }
+
+      /* HEADER  */
+      .header {
+        background: #fff;
+      }
+      .header-content {
+        min-height: 84px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .logo {
+        width: 600px;
+        max-width: 30%;
+        object-fit: contain;
+        background: transparent;
+      }
+      .search-box {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .search-box input {
+        flex: 1;
+        min-width: 0;
+        padding: 13px 20px;
+        border: 1px solid #d9dde5;
+        border-radius: 999px;
+        outline: none;
+        background: #fff;
+        font-size: 15px;
+        color: var(--text);
+        transition: 0.2s;
+      }
+      .search-box input:focus {
+        border-color: var(--blue-2);
+        box-shadow: 0 0 0 3px rgba(23, 73, 181, 0.12);
+      }
+      .search-box button {
+        border: none;
+        padding: 13px 30px;
+        border-radius: 999px;
+        background: var(--red);
+        color: #fff;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 800;
+        letter-spacing: 0.4px;
+        transition: 0.2s;
+      }
+      .search-box button:hover {
+        background: #8a212b;
+      }
+      .btn-masuk {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: #111;
+        color: #fff;
+        padding: 12px 22px;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 15px;
+        white-space: nowrap;
+        transition: 0.2s;
+      }
+      .btn-masuk svg {
+        width: 20px;
+        height: 20px;
+      }
+      .btn-masuk:hover {
+        background: var(--blue);
+      }
+
+      /* ikon aksi di sisi kanan header */
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex: 0 0 auto;
+      }
+
+      /* DRAWER MENU (HP) */
+      .btn-menu-mobile,
+      .drawer,
+      .drawer-overlay {
+        display: none;
+      }
+
+      /* NAVBAR */
+      .navbar {
+        background: #fff;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+      }
+      .nav-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+      }
+      .nav-links a {
+        display: block;
+        position: relative;
+        padding: 16px 15px;
+        font-size: 15px;
+        font-weight: 500;
+        color: #2b2f3a;
+        text-transform: uppercase;
+        transition: 0.2s;
+      }
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 3px;
+        background: var(--red);
+        transform: scaleX(0);
+        transition: 0.25s;
+      }
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--red);
+      }
+      .nav-links a:hover::after,
+      .nav-links a.active::after {
+        transform: scaleX(1);
+      }
+      .menu-toggle {
+        display: none;
+        background: transparent;
+        color: var(--blue);
+        border: none;
+        font-size: 26px;
+        cursor: pointer;
+        padding: 8px 0;
+      }
+      .nav-brand-mobile {
+        display: none;
+        font-weight: 800;
+        color: var(--blue);
+        font-size: 14px;
+      }
+
+      /* TRENDING */
+      .main-content {
+        padding: 22px 0 50px;
+      }
+      .trending {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 16px;
+        background: #fffaf3;
+        border: 1px solid var(--red);
+        border-radius: 8px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .trending::-webkit-scrollbar {
+        display: none;
+      }
+      .trending-label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--red);
+        white-space: nowrap;
+        margin-right: 14px;
+      }
+      .trending-label svg {
+        width: 22px;
+        height: 22px;
+      }
+      .tag {
+        white-space: nowrap;
+        font-size: 15px;
+        font-weight: 500;
+        color: #2b2f3a;
+        background: #fbeed8;
+        padding: 8px 16px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      .tag:hover {
+        background: var(--red);
+        color: #fff;
+      }
+
+      /* UMUM */
+      .section-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+        gap: 10px;
+      }
+      .section-heading h2 {
+        font-size: 18px;
+        font-weight: 800;
+        color: var(--blue-dark);
+        padding-left: 12px;
+        border-left: 5px solid var(--red);
+        line-height: 1.2;
+        letter-spacing: 0.2px;
+      }
+      .section-heading a {
+        font-size: 12px;
+        color: var(--blue-2);
+        font-weight: 700;
+      }
+      .section-heading a:hover {
+        color: var(--red);
+      }
+      .cat {
+        display: inline-block;
+        color: var(--red);
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+      }
+      .cat-pill {
+        display: inline-block;
+        background: var(--red);
+        color: #fff;
+        padding: 4px 10px;
+        font-size: 10px;
+        font-weight: 800;
+        text-transform: uppercase;
+        border-radius: 3px;
+        letter-spacing: 0.5px;
+      }
+      .meta {
+        color: var(--muted);
+        font-size: 11px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .meta span + span::before {
+        content: "•";
+        margin-right: 8px;
+        color: var(--red);
+      }
+
+      /* HEADLINE */
+      .headline-grid {
+        display: grid;
+        grid-template-columns: 1fr 340px;
+        gap: 40px;
+        margin-top: 34px;
+        align-items: start;
+      }
+      .lead-card {
+        display: block;
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .lead-img {
+        height: 410px;
+        overflow: hidden;
+      }
+      .lead-img img {
+        height: 100%;
+        transition: transform 0.6s;
+      }
+      .lead-card:hover .lead-img img {
+        transform: scale(1.03);
+      }
+      .lead-body {
+        padding: 16px 18px 22px;
+      }
+      .lead-body small {
+        display: block;
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 8px;
+      }
+      .lead-body h1 {
+        font-size: 30px;
+        line-height: 1.3;
+        font-weight: 800;
+        color: #111;
+        transition: color 0.2s;
+      }
+      .lead-card:hover h1 {
+        color: var(--red);
+      }
+      .pop h2 {
+        font-size: 24px;
+        font-weight: 700;
+        color: #111;
+        padding: 0 0 14px 12px;
+        border-left: 4px solid var(--red);
+        line-height: 1.1;
+        position: relative;
+      }
+      .pop h2::after {
+        content: "";
+        position: absolute;
+        left: -12px;
+        right: 0;
+        bottom: 0;
+        height: 1px;
+        background: var(--border);
+      }
+      .pop-item {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 18px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .pop-item:last-child {
+        border-bottom: none;
+      }
+      .pop-no {
+        font-size: 64px;
+        font-weight: 300;
+        line-height: 1;
+        min-width: 44px;
+        text-align: center;
+        color: transparent;
+        -webkit-text-stroke: 1.5px #f08a78;
+      }
+      .pop-item h4 {
+        font-size: 17px;
+        line-height: 1.45;
+        font-weight: 700;
+        color: #111;
+        transition: color 0.2s;
+      }
+      .pop-item:hover h4 {
+        color: var(--red);
+      }
+      .pop-item small {
+        display: block;
+        margin-top: 6px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      /* TABS & DAFTAR BERITA */
+      .news-full {
+        margin-top: 38px;
+      }
+      .tabs {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        margin-bottom: 18px;
+        border-bottom: 1px solid var(--border);
+      }
+      .tabs::-webkit-scrollbar {
+        display: none;
+      }
+      .tab {
+        white-space: nowrap;
+        border: none;
+        background: transparent;
+        padding: 10px 15px;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--muted);
+        cursor: pointer;
+        border-bottom: 3px solid transparent;
+        margin-bottom: -1px;
+        transition: 0.2s;
+      }
+      .tab:hover {
+        color: var(--blue);
+      }
+      .tab.active {
+        color: var(--blue);
+        border-bottom-color: var(--red);
+      }
+      .news-list {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+      .news-item {
+        display: flex;
+        flex-direction: column;
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        overflow: hidden;
+        transition: 0.25s;
+      }
+      .news-item:hover {
+        box-shadow: 0 8px 22px rgba(9, 47, 145, 0.12);
+        transform: translateY(-4px);
+      }
+      .news-item img {
+        height: 128px;
+      }
+      .news-info {
+        padding: 12px 13px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        flex: 1;
+      }
+      .news-info h3 {
+        font-size: 14px;
+        line-height: 1.45;
+        font-weight: 800;
+        color: var(--blue-dark);
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .news-item:hover h3 {
+        color: var(--blue-2);
+      }
+      .news-info p {
+        display: none;
+      }
+      .news-info .meta {
+        margin-top: auto;
+        padding-top: 4px;
+      }
+      .search-message {
+        display: none;
+        background: var(--blue-soft);
+        color: var(--blue);
+        padding: 12px 16px;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 16px;
+        border-radius: 6px;
+        border-left: 4px solid var(--blue);
+      }
+      .empty {
+        display: none;
+        text-align: center;
+        padding: 40px 20px;
+        background: #fff;
+        border: 1px dashed var(--border);
+        border-radius: 8px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      /* VIDEO */
+      .video-section {
+        margin-top: 44px;
+      }
+      .video-feature {
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--blue-dark);
+        min-height: 340px;
+        border-bottom: 5px solid var(--red);
+        box-shadow: 0 6px 20px rgba(9, 47, 145, 0.15);
+      }
+      .vf-media {
+        position: relative;
+        display: block;
+        overflow: hidden;
+        min-height: 300px;
+      }
+      .vf-media img {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+        transition: transform 0.6s;
+      }
+      .vf-media:hover img {
+        transform: scale(1.04);
+      }
+      .vf-media::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(6, 31, 99, 0.92),
+          rgba(6, 31, 99, 0.1) 65%
+        );
+      }
+      .play {
+        position: absolute;
+        z-index: 2;
+        left: 50%;
+        top: 42%;
+        transform: translate(-50%, -50%);
+        width: 66px;
+        height: 66px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.95);
+        display: grid;
+        place-items: center;
+        transition: 0.25s;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+      }
+      .play::before {
+        content: "";
+        margin-left: 5px;
+        border-left: 20px solid var(--red);
+        border-top: 12px solid transparent;
+        border-bottom: 12px solid transparent;
+      }
+      .vf-media:hover .play {
+        transform: translate(-50%, -50%) scale(1.1);
+      }
+      .vf-caption {
+        position: absolute;
+        z-index: 2;
+        left: 26px;
+        right: 26px;
+        bottom: 22px;
+        color: #fff;
+      }
+      .vf-source {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.6px;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .vf-source i {
+        width: 3px;
+        height: 15px;
+        background: var(--red);
+        display: block;
+      }
+      .vf-caption h3 {
+        font-size: 24px;
+        line-height: 1.2;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+      .vf-side {
+        padding: 36px 44px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 20px;
+        color: #fff;
+        background: linear-gradient(135deg, var(--blue-dark), var(--blue));
+      }
+      .brand-plus {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 34px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        line-height: 1;
+      }
+      .brand-plus b {
+        display: grid;
+        place-items: center;
+        width: 26px;
+        height: 26px;
+        background: var(--red);
+        color: #fff;
+        font-size: 20px;
+        border-radius: 4px;
+        line-height: 1;
+      }
+      .vf-side h3 {
+        font-size: 23px;
+        line-height: 1.4;
+        font-weight: 700;
+        max-width: 480px;
+      }
+      .btn-white {
+        display: inline-block;
+        width: fit-content;
+        background: #fff;
+        color: var(--blue);
+        padding: 13px 26px;
+        border-radius: 6px;
+        font-weight: 800;
+        font-size: 14px;
+        transition: 0.2s;
+      }
+      .btn-white:hover {
+        background: var(--red);
+        color: #fff;
+      }
+      .reel-wrap {
+        position: relative;
+        margin-top: 26px;
+      }
+      .reel {
+        display: flex;
+        gap: 18px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        padding: 4px 0 6px;
+      }
+      .reel::-webkit-scrollbar {
+        display: none;
+      }
+      .reel-card {
+        position: relative;
+        flex: 0 0 168px;
+        height: 266px;
+        border-radius: 10px;
+        overflow: hidden;
+        scroll-snap-align: start;
+        color: #fff;
+        background: var(--blue-dark);
+        display: block;
+      }
+      .reel-card img {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+        transition: transform 0.5s;
+      }
+      .reel-card:hover img {
+        transform: scale(1.08);
+      }
+      .reel-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(6, 31, 99, 0.96) 0%,
+          rgba(6, 31, 99, 0.55) 45%,
+          rgba(6, 31, 99, 0.05) 75%
+        );
+      }
+      .reel-badge {
+        position: absolute;
+        z-index: 2;
+        top: 10px;
+        right: 10px;
+        background: var(--red);
+        color: #fff;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+        padding: 3px 7px;
+        border-radius: 3px;
+      }
+      .reel-title {
+        position: absolute;
+        z-index: 2;
+        left: 11px;
+        right: 11px;
+        bottom: 46px;
+        font-size: 12px;
+        font-weight: 800;
+        line-height: 1.4;
+        display: -webkit-box;
+        -webkit-line-clamp: 4;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .reel-dur {
+        position: absolute;
+        z-index: 2;
+        left: 50%;
+        bottom: 11px;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        background: rgba(6, 31, 99, 0.78);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        padding: 5px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .reel-dur::before {
+        content: "";
+        border-left: 9px solid #fff;
+        border-top: 5px solid transparent;
+        border-bottom: 5px solid transparent;
+      }
+      .reel-btn {
+        display: grid;
+        place-items: center;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: none;
+        background: var(--blue-dark);
+        color: #fff;
+        font-size: 22px;
+        cursor: pointer;
+        z-index: 5;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+        transition: 0.2s;
+      }
+      .reel-btn:hover {
+        background: var(--red);
+      }
+      .reel-prev {
+        left: 10px;
+      }
+      .reel-next {
+        right: 10px;
+      }
+
+      /* SOROTAN MOMENTUM */
+      .feed-section {
+        margin-top: 44px;
+      }
+      .feed-wrap {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1.45fr 1fr;
+        gap: 22px;
+        padding: 22px;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--blue-dark);
+        border-bottom: 5px solid var(--red);
+        box-shadow: 0 6px 20px rgba(9, 47, 145, 0.15);
+      }
+      .feed-wrap::before {
+        content: "";
+        position: absolute;
+        inset: -20px;
+        background: url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200")
+          center/cover;
+        filter: blur(18px) brightness(0.6);
+        transform: scale(1.1);
+      }
+      .feed-wrap::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(6, 31, 99, 0.85),
+          rgba(9, 47, 145, 0.45)
+        );
+      }
+      .feed-banner,
+      .feed-panel {
+        position: relative;
+        z-index: 2;
+      }
+      .feed-banner {
+        display: block;
+        border-radius: 10px;
+        overflow: hidden;
+        min-height: 400px;
+        background: var(--blue-dark);
+      }
+      .feed-banner img {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+        transition: transform 0.6s;
+      }
+      .feed-banner:hover img {
+        transform: scale(1.04);
+      }
+      .feed-banner-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(6, 31, 99, 0.95) 0%,
+          rgba(6, 31, 99, 0.45) 50%,
+          transparent 80%
+        );
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        gap: 10px;
+        padding: 26px;
+        color: #fff;
+      }
+      .feed-banner-overlay .cat-pill {
+        width: fit-content;
+      }
+      .feed-banner-overlay h3 {
+        font-size: 28px;
+        line-height: 1.25;
+        font-weight: 800;
+        max-width: 520px;
+      }
+      .feed-banner-overlay .meta {
+        color: #c1cff2;
+      }
+      .feed-panel {
+        background: #fff;
+        border-radius: 10px;
+        max-height: 400px;
+        overflow-y: auto;
+        padding: 0 20px;
+        scrollbar-width: thin;
+        scrollbar-color: var(--blue) #e8ecf6;
+      }
+      .feed-panel::-webkit-scrollbar {
+        width: 8px;
+      }
+      .feed-panel::-webkit-scrollbar-track {
+        background: #e8ecf6;
+        border-radius: 99px;
+      }
+      .feed-panel::-webkit-scrollbar-thumb {
+        background: var(--blue);
+        border-radius: 99px;
+      }
+      .feed-item {
+        display: flex;
+        gap: 16px;
+        justify-content: space-between;
+        align-items: flex-start;
+        padding: 18px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .feed-item:last-child {
+        border-bottom: none;
+      }
+      .feed-text {
+        flex: 1;
+      }
+      .feed-text .cat {
+        margin-bottom: 4px;
+      }
+      .feed-text h4 {
+        font-size: 15px;
+        line-height: 1.45;
+        font-weight: 800;
+        color: var(--blue-dark);
+        margin-bottom: 8px;
+        transition: 0.2s;
+      }
+      .feed-item:hover h4 {
+        color: var(--red);
+      }
+      .feed-text small {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .feed-thumb {
+        width: 112px;
+        min-width: 112px;
+        height: 112px;
+        border-radius: 10px;
+      }
+
+      /* BERITA PILIHAN / SOROTAN / TERKINI */
+      .pilihan-section {
+        margin-top: 44px;
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 0 24px 26px;
+      }
+      .pilihan-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .pilihan-head h2 {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--text);
+        padding-left: 12px;
+        border-left: 4px solid var(--red);
+        line-height: 1.1;
+      }
+      .pilihan-head a {
+        font-size: 17px;
+        font-weight: 600;
+        color: var(--red);
+      }
+      .pilihan-head a:hover {
+        color: var(--blue);
+      }
+      .pilihan-top {
+        display: grid;
+        grid-template-columns: 1.75fr 1fr;
+      }
+      .pilihan-main {
+        padding: 24px 26px 24px 0;
+        border-right: 1px solid var(--border);
+        display: block;
+      }
+      .pilihan-media {
+        position: relative;
+        border-radius: 10px;
+        overflow: hidden;
+        aspect-ratio: 16/9;
+      }
+      .pilihan-media img {
+        height: 100%;
+        transition: transform 0.6s;
+      }
+      .pilihan-main:hover .pilihan-media img {
+        transform: scale(1.03);
+      }
+      .badge-video {
+        position: absolute;
+        right: 10px;
+        bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(0, 0, 0, 0.75);
+        color: #fff;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 4px 9px;
+        border-radius: 6px;
+      }
+      .badge-video::before {
+        content: "";
+        border-left: 9px solid #fff;
+        border-top: 5px solid transparent;
+        border-bottom: 5px solid transparent;
+      }
+      .pilihan-time {
+        display: block;
+        color: var(--muted);
+        font-size: 13px;
+        margin: 14px 0 6px;
+      }
+      .pilihan-main h3 {
+        font-size: 24px;
+        line-height: 1.4;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 10px;
+        transition: 0.2s;
+      }
+      .pilihan-main:hover h3 {
+        color: var(--red);
+      }
+      .pilihan-main p {
+        font-size: 16px;
+        line-height: 1.6;
+        color: var(--muted);
+      }
+      .pilihan-side {
+        padding: 24px 0 0 26px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+      .pilihan-row {
+        display: flex;
+        gap: 18px;
+        align-items: flex-start;
+      }
+      .pilihan-row .thumb {
+        position: relative;
+        width: 160px;
+        min-width: 160px;
+        height: 160px;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      .pilihan-row .thumb img {
+        height: 100%;
+      }
+      .pilihan-row .thumb .badge-video {
+        right: 6px;
+        bottom: 6px;
+        font-size: 11px;
+        padding: 3px 7px;
+      }
+      .pilihan-row small {
+        display: block;
+        color: var(--muted);
+        font-size: 13px;
+        margin-bottom: 6px;
+      }
+      .pilihan-row h4 {
+        font-size: 19px;
+        line-height: 1.5;
+        font-weight: 700;
+        color: var(--text);
+        transition: 0.2s;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .pilihan-row:hover h4 {
+        color: var(--red);
+      }
+      .pilihan-bottom {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        padding-top: 24px;
+        border-top: 1px solid var(--border);
+      }
+      .pilihan-card {
+        display: block;
+      }
+      .pilihan-card .pc-img {
+        border-radius: 10px;
+        overflow: hidden;
+        aspect-ratio: 16/10;
+      }
+      .pilihan-card .pc-img img {
+        height: 100%;
+        transition: transform 0.5s;
+      }
+      .pilihan-card:hover .pc-img img {
+        transform: scale(1.05);
+      }
+      .pilihan-card small {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+        margin: 10px 0 4px;
+      }
+      .pilihan-card h4 {
+        font-size: 15px;
+        line-height: 1.5;
+        font-weight: 700;
+        color: var(--text);
+        transition: 0.2s;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .pilihan-card:hover h4 {
+        color: var(--red);
+      }
+      .sorotan-section .pilihan-head h2,
+      .terkini-section .pilihan-head h2 {
+        border-left-color: #e8421f;
+      }
+      .sorotan-section .pilihan-head a,
+      .terkini-section .pilihan-head a {
+        color: #e8421f;
+      }
+      .sorotan-section .pilihan-head a:hover,
+      .terkini-section .pilihan-head a:hover {
+        color: var(--blue);
+      }
+      .sorotan-section .pilihan-main .pilihan-media {
+        background: #fff;
+      }
+      .sorotan-section .pilihan-main .pilihan-media img {
+        object-fit: contain;
+        background: #fff;
+      }
+      .sorotan-section .pilihan-main:hover .pilihan-media img {
+        transform: none;
+      }
+      .terkini-section .pilihan-main p {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      /* FOTO PILIHAN */
+      .foto-section {
+        margin-top: 44px;
+      }
+      .heading-lp {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 18px;
+      }
+      .heading-lp h2 {
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--text);
+        padding-left: 12px;
+        border-left: 4px solid var(--red);
+        line-height: 1.1;
+      }
+      .heading-lp a {
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--red);
+      }
+      .heading-lp a:hover {
+        color: var(--blue);
+      }
+      .foto-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        grid-template-rows: 1fr 1fr;
+        gap: 20px;
+        height: 457px;
+      }
+      .foto-card {
+        position: relative;
+        display: block;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--blue-dark);
+      }
+      .foto-card.big {
+        grid-row: span 2;
+      }
+      .foto-card img {
+        height: 100%;
+        transition: transform 0.6s;
+      }
+      .foto-card:hover img {
+        transform: scale(1.04);
+      }
+      .foto-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(0, 0, 0, 0.8) 0%,
+          rgba(0, 0, 0, 0.25) 45%,
+          transparent 70%
+        );
+      }
+      .foto-badge {
+        position: absolute;
+        z-index: 2;
+        top: 12px;
+        right: 12px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(0, 0, 0, 0.6);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 5px 10px;
+        border-radius: 6px;
+      }
+      .foto-badge svg {
+        width: 14px;
+        height: 14px;
+      }
+      .foto-caption {
+        position: absolute;
+        z-index: 2;
+        left: 20px;
+        right: 20px;
+        bottom: 18px;
+        color: #fff;
+        font-weight: 700;
+        line-height: 1.4;
+        font-size: 18px;
+      }
+      .foto-card.big .foto-caption {
+        font-size: 25px;
+      }
+
+      /* POLITIK NASIONAL DAERAH */
+      .kat-section {
+        margin-top: 44px;
+      }
+      .kat-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 36px;
+      }
+      .kat-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 18px;
+      }
+      .kat-head h2 {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--text);
+        padding-left: 12px;
+        border-left: 4px solid var(--red);
+        line-height: 1.1;
+      }
+      .kat-head a {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--red);
+      }
+      .kat-head a:hover {
+        color: var(--blue);
+      }
+      .kat-main {
+        display: block;
+      }
+      .kat-main .km-img {
+        border-radius: 12px;
+        overflow: hidden;
+        aspect-ratio: 16/10;
+      }
+      .kat-main .km-img img {
+        height: 100%;
+        transition: transform 0.5s;
+      }
+      .kat-main:hover .km-img img {
+        transform: scale(1.05);
+      }
+      .kat-main small {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+        margin: 10px 0 4px;
+      }
+      .kat-main h3 {
+        font-size: 18px;
+        line-height: 1.45;
+        font-weight: 700;
+        color: var(--text);
+        transition: 0.2s;
+      }
+      .kat-main:hover h3 {
+        color: var(--red);
+      }
+      .kat-list {
+        margin-top: 6px;
+      }
+      .kat-list a {
+        display: block;
+        padding: 14px 0;
+        border-top: 1px solid var(--border);
+      }
+      .kat-list small {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+        margin-bottom: 4px;
+      }
+      .kat-list h4 {
+        font-size: 15px;
+        line-height: 1.5;
+        font-weight: 700;
+        color: var(--text);
+        transition: 0.2s;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .kat-list a:hover h4 {
+        color: var(--red);
+      }
+
+      /* FOOTER */
+      .footer {
+        background: #f1f3f6;
+        padding: 36px 0 40px;
+        margin-top: 10px;
+        color: #8a93a3;
+      }
+      .footer-brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .footer-logo {
+        width: 230px;
+        background: transparent;
+        object-fit: contain;
+      }
+      .footer-badge {
+        width: 40px;
+        height: 46px;
+      }
+      .footer-about {
+        margin-top: 14px;
+        font-size: 13px;
+        max-width: 560px;
+      }
+      .footer-menu {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 36px;
+        margin-top: 28px;
+      }
+      .footer-menu a {
+        font-size: 14px;
+        transition: 0.2s;
+      }
+      .footer-menu a:hover {
+        color: var(--red);
+      }
+      .footer-divider {
+        height: 1px;
+        background: #dfe3ea;
+        margin: 26px 0;
+      }
+      .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 30px;
+      }
+      .footer-sites {
+        display: grid;
+        grid-template-columns: repeat(4, auto);
+        gap: 16px 40px;
+      }
+      .footer-sites a {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        transition: 0.2s;
+      }
+      .footer-sites a:hover {
+        color: var(--blue);
+      }
+      .footer-sites i {
+        width: 20px;
+        height: 20px;
+        border-radius: 5px;
+        color: #fff;
+        font-style: normal;
+        font-size: 11px;
+        font-weight: 800;
+        display: grid;
+        place-items: center;
+      }
+      .footer-social b {
+        display: block;
+        font-size: 14px;
+        margin-bottom: 14px;
+        font-weight: 700;
+      }
+      .social-icons {
+        display: flex;
+        gap: 10px;
+      }
+      .social-icons a {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        color: #fff;
+        font-size: 11px;
+        font-weight: 800;
+        display: grid;
+        place-items: center;
+        transition: 0.2s;
+      }
+      .social-icons a:hover {
+        transform: translateY(-3px);
+      }
+      .copyright {
+        margin-top: 30px;
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 700px) {
+        .header-content > a:first-child {
+          flex: 0 0 auto;
+        }
+
+        .header-content > a:first-child .logo {
+          width: 190px !important;
+          max-width: none !important;
+          height: auto;
+          display: block;
+        }
+      }
+
+      @media (max-width: 1050px) {
+        .headline-grid {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+        .lead-img {
+          height: 340px;
+        }
+        .nav-links a {
+          padding: 16px 11px;
+          font-size: 14px;
+        }
+        .pilihan-top {
+          grid-template-columns: 1fr;
+        }
+        .pilihan-main {
+          padding-right: 0;
+          border-right: none;
+          border-bottom: 1px solid var(--border);
+        }
+        .pilihan-side {
+          padding-left: 0;
+        }
+        .pilihan-bottom {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .kat-grid {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+      }
+      @media (max-width: 900px) {
+        .btn-masuk {
+          padding: 11px 14px;
+        }
+        .news-list {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .video-feature {
+          grid-template-columns: 1fr;
+        }
+        .vf-media {
+          min-height: 250px;
+        }
+        .vf-side {
+          padding: 26px 24px;
+        }
+        .vf-side h3 {
+          font-size: 19px;
+        }
+        .feed-wrap {
+          grid-template-columns: 1fr;
+          padding: 14px;
+        }
+        .feed-banner {
+          min-height: 260px;
+        }
+        .feed-banner-overlay h3 {
+          font-size: 20px;
+        }
+        .feed-panel {
+          max-height: 420px;
+        }
+        .footer-bottom {
+          flex-direction: column;
+        }
+        .footer-sites {
+          grid-template-columns: repeat(2, auto);
+          gap: 14px 40px;
+        }
+      }
+      @media (max-width: 700px) {
+        .container {
+          width: calc(100% - 28px);
+        }
+
+        /* HEADER ala Liputan6 */
+        .header-content {
+          flex-direction: row;
+          flex-wrap: wrap;
+          align-items: center;
+          min-height: 60px;
+          padding: 10px 0;
+          gap: 4px;
+        }
+        .logo {
+          width: 150px;
+          max-width: 55%;
+          margin-right: auto;
+        }
+
+        .header-actions {
+          display: flex;
+          align-items: center;
+          justify-content: flex-end;
+          gap: 8px;
+          margin-left: auto;
+          flex: 0 0 auto;
+        }
+        .btn-masuk {
+          background: transparent;
+          color: #111;
+          padding: 0;
+          width: 40px;
+          height: 40px;
+          justify-content: center;
+          border-radius: 50%;
+        }
+        .btn-masuk span {
+          display: none;
+        }
+        .btn-masuk svg {
+          width: 26px;
+          height: 26px;
+        }
+        .btn-masuk:hover {
+          background: transparent;
+          color: var(--red);
+        }
+
+        /* ikon menu (grid) */
+        .btn-menu-mobile {
+          display: grid;
+          place-items: center;
+          width: 40px;
+          height: 40px;
+          background: transparent;
+          border: none;
+          color: #111;
+          cursor: pointer;
+        }
+        .btn-menu-mobile svg {
+          width: 26px;
+          height: 26px;
+        }
+
+        .search-box {
+          display: none !important;
+        }
+
+        /* DRAWER MENU */
+        .drawer-overlay {
+          display: block;
+          position: fixed;
+          inset: 0;
+          background: rgba(0, 0, 0, 0.55);
+          opacity: 0;
+          visibility: hidden;
+          transition: 0.3s;
+          z-index: 200;
+        }
+        .drawer-overlay.open {
+          opacity: 1;
+          visibility: visible;
+        }
+        .drawer {
+          display: flex;
+          flex-direction: column;
+          position: fixed;
+          top: 0;
+          left: 0;
+          bottom: 0;
+          width: min(82%, 320px);
+          background: #fff;
+          transform: translateX(-100%);
+          transition: transform 0.3s ease;
+          z-index: 210;
+        }
+        .drawer.open {
+          transform: translateX(0);
+        }
+        .drawer-head {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 16px 16px 12px;
+        }
+        .drawer-head h3 {
+          font-size: 17px;
+          font-weight: 700;
+          padding-left: 12px;
+          border-left: 4px solid var(--red);
+          line-height: 1.2;
+        }
+        .drawer-close {
+          border: none;
+          background: transparent;
+          font-size: 22px;
+          cursor: pointer;
+          color: #111;
+          width: 36px;
+          height: 36px;
+        }
+        .drawer-search {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          margin: 4px 16px 12px;
+          padding: 0 12px;
+          background: #f1f3f7;
+          border-radius: 8px;
+        }
+        .drawer-search svg {
+          width: 18px;
+          height: 18px;
+          color: var(--muted);
+          flex: none;
+        }
+        .drawer-search input {
+          flex: 1;
+          min-width: 0;
+          border: none;
+          outline: none;
+          background: transparent;
+          padding: 11px 0;
+          font-size: 14px;
+        }
+        .drawer-body {
+          flex: 1;
+          overflow-y: auto;
+        }
+        .drawer-list {
+          padding: 4px 0;
+        }
+        .drawer-list + .drawer-list {
+          border-top: 1px solid var(--border);
+        }
+        .drawer-list a {
+          display: block;
+          padding: 11px 20px;
+          font-size: 15px;
+          font-weight: 500;
+          color: #1c2333;
+        }
+        .drawer-list a:active,
+        .drawer-list a:hover {
+          background: var(--blue-soft);
+          color: var(--red);
+        }
+
+        /* NAVBAR: tab geser horizontal */
+        .menu-toggle,
+        .nav-brand-mobile {
+          display: none;
+        }
+        .nav-content {
+          display: block;
+        }
+        .nav-links {
+          display: flex;
+          flex-direction: row;
+          align-items: stretch;
+          width: 100%;
+          overflow-x: auto;
+          white-space: nowrap;
+          scrollbar-width: none;
+          -webkit-overflow-scrolling: touch;
+        }
+        .nav-links::-webkit-scrollbar {
+          display: none;
+        }
+        .nav-links li {
+          flex: 0 0 auto;
+        }
+        .nav-links a {
+          padding: 14px 14px;
+          font-size: 14px;
+          font-weight: 500;
+          text-transform: none;
+          border-top: none;
+          color: #111;
+        }
+        .nav-links a.active {
+          font-weight: 700;
+          color: #111;
+        }
+        .nav-links a::after {
+          display: block;
+          height: 2px;
+        }
+        .nav-links a:hover {
+          color: #111;
+        }
+
+        .trending {
+          padding: 10px 12px;
+        }
+        .trending-label {
+          font-size: 14px;
+        }
+        .tag {
+          font-size: 13px;
+          padding: 7px 13px;
+        }
+        .main-content {
+          padding-top: 14px;
+        }
+        .lead-img {
+          height: 220px;
+        }
+        .lead-body h1 {
+          font-size: 21px;
+        }
+        .pop-no {
+          font-size: 48px;
+        }
+        .pop-item h4 {
+          font-size: 15px;
+        }
+        .section-heading h2 {
+          font-size: 16px;
+        }
+        .news-list {
+          gap: 10px;
+        }
+        .news-item img {
+          height: 105px;
+        }
+        .news-info {
+          padding: 10px 11px 12px;
+        }
+        .news-info h3 {
+          font-size: 13px;
+        }
+        .vf-caption {
+          left: 16px;
+          right: 16px;
+        }
+        .vf-caption h3 {
+          font-size: 18px;
+        }
+        .play {
+          width: 54px;
+          height: 54px;
+        }
+        .reel {
+          gap: 12px;
+        }
+        .reel-card {
+          flex-basis: 148px;
+          height: 240px;
+        }
+        .reel-btn {
+          width: 38px;
+          height: 38px;
+        }
+        .feed-thumb {
+          width: 84px;
+          min-width: 84px;
+          height: 84px;
+        }
+        .feed-text h4 {
+          font-size: 14px;
+        }
+        .pilihan-section {
+          padding: 0 14px 18px;
+        }
+        .pilihan-head h2 {
+          font-size: 19px;
+        }
+        .pilihan-head a {
+          font-size: 14px;
+        }
+        .pilihan-main h3 {
+          font-size: 19px;
+        }
+        .pilihan-main p {
+          font-size: 14px;
+        }
+        .pilihan-row .thumb {
+          width: 104px;
+          min-width: 104px;
+          height: 104px;
+        }
+        .pilihan-row h4 {
+          font-size: 15px;
+        }
+        .pilihan-bottom {
+          gap: 12px;
+        }
+        .heading-lp h2 {
+          font-size: 20px;
+        }
+        .foto-grid {
+          grid-template-columns: 1fr;
+          grid-template-rows: none;
+          height: auto;
+          gap: 14px;
+        }
+        .foto-card,
+        .foto-card.big {
+          grid-row: auto;
+          aspect-ratio: 16/10;
+        }
+        .foto-card.big .foto-caption {
+          font-size: 18px;
+        }
+        .foto-caption {
+          font-size: 15px;
+          left: 14px;
+          right: 14px;
+          bottom: 12px;
+        }
+        .footer-logo {
+          width: 180px;
+        }
+        .footer-menu {
+          gap: 10px 22px;
+        }
+        .footer-menu a {
+          font-size: 13px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- HEADER -->
+    <header class="header">
+      <div class="container header-content">
+        <a href="index.html"
+          ><img src="logo_momentum.png" alt="Harian Momentum" class="logo"
+        /></a>
+
+        <form class="search-box" id="searchForm">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Berita apa yang ingin anda baca hari ini?"
+          />
+          <button type="submit">CARI</button>
+        </form>
+
+        <div class="header-actions">
+          <a href="#" class="btn-masuk" aria-label="Masuk">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <circle cx="12" cy="10" r="3" />
+              <path d="M6.2 18.5c1.3-2.2 3.4-3.3 5.8-3.3s4.5 1.1 5.8 3.3" />
+            </svg>
+            <span>Masuk</span>
+          </a>
+
+          <!-- tombol menu tampil di hp -->
+          <button class="btn-menu-mobile" id="btnMenu" aria-label="Buka menu">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linejoin="round"
+            >
+              <rect x="4" y="4" width="6.5" height="6.5" rx="1.5" />
+              <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" />
+              <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" />
+              <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- DRAWER MENU HP -->
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+    <aside class="drawer" id="drawer" aria-label="Menu">
+      <div class="drawer-head">
+        <h3>Menu</h3>
+        <button class="drawer-close" id="drawerClose" aria-label="Tutup menu">
+          ✕
+        </button>
+      </div>
+
+      <form class="drawer-search" id="drawerSearchForm">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-4-4" />
+        </svg>
+        <input
+          type="text"
+          id="drawerSearchInput"
+          placeholder="Mau cari berita apa?"
+        />
+      </form>
+
+      <nav class="drawer-body">
+        <ul class="drawer-list">
+          <li><a href="#berita" data-filter="Semua">Berita Utama</a></li>
+          <li><a href="#terkini">Terkini</a></li>
+          <li><a href="#pilihan">Terpopuler</a></li>
+          <li><a href="#sorotan">Sorotan</a></li>
+          <li><a href="#video">Video</a></li>
+          <li><a href="#foto">Foto Pilihan</a></li>
+        </ul>
+        <ul class="drawer-list">
+          <li><a href="#berita" data-filter="Politik">Politik</a></li>
+          <li><a href="#berita" data-filter="Nasional">Nasional</a></li>
+          <li><a href="#berita" data-filter="Daerah">Daerah</a></li>
+          <li><a href="#berita" data-filter="Ekonomi">Ekonomi</a></li>
+          <li><a href="#berita" data-filter="Pendidikan">Pendidikan</a></li>
+          <li><a href="#berita" data-filter="Teknologi">Teknologi</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="container nav-content">
+        <span class="nav-brand-mobile">MENU</span>
+        <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">
+          ☰
+        </button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="#berita" data-filter="Politik">Politik</a></li>
+          <li><a href="#berita" data-filter="Nasional">Nasional</a></li>
+          <li><a href="#berita" data-filter="Daerah">Daerah</a></li>
+          <li><a href="#berita" data-filter="Ekonomi">Ekonomi</a></li>
+          <li><a href="#berita" data-filter="Pendidikan">Pendidikan</a></li>
+          <li><a href="#berita" data-filter="Teknologi">Teknologi</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <main class="container main-content">
+      <!-- TRENDING -->
+      <div class="trending">
+        <span class="trending-label">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 17l6-6 4 4 8-8" />
+            <path d="M15 7h6v6" />
+          </svg>
+          Trending
+        </span>
+        <span class="tag" data-keyword="infrastruktur">Infrastruktur</span>
+        <span class="tag" data-keyword="digital">Transformasi Digital</span>
+        <span class="tag" data-keyword="pendidikan">Pendidikan</span>
+        <span class="tag" data-keyword="investasi">Investasi</span>
+        <span class="tag" data-keyword="daerah">Pembangunan Daerah</span>
+        <span class="tag" data-keyword="kolaborasi">Kolaborasi</span>
+      </div>
+
+      <!-- HEADLINE -->
+      <section class="headline-grid">
+        <a href="detail.html?id=1" class="lead-card">
+          <div class="lead-img">
+            <img
+              src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=1200"
+              alt="Pemerintah dorong pemerataan pembangunan"
+            />
+          </div>
+          <div class="lead-body">
+            <small>1 jam lalu</small>
+            <h1>
+              Pemerintah Dorong Pemerataan Pembangunan untuk Tingkatkan
+              Kesejahteraan Masyarakat
+            </h1>
+          </div>
+        </a>
+        <aside class="pop">
+          <h2>Terpopuler</h2>
+          <a href="detail.html?id=11" class="pop-item"
+            ><span class="pop-no">1</span>
+            <div>
+              <h4>Program Pembangunan Infrastruktur Jadi Sorotan Masyarakat</h4>
+              <small>9 jam lalu</small>
+            </div></a
+          >
+          <a href="detail.html?id=12" class="pop-item"
+            ><span class="pop-no">2</span>
+            <div>
+              <h4>Peran Generasi Muda dalam Mendorong Kemajuan Daerah</h4>
+              <small>12 jam lalu</small>
+            </div></a
+          >
+          <a href="detail.html?id=13" class="pop-item"
+            ><span class="pop-no">3</span>
+            <div>
+              <h4>Digitalisasi Jadi Peluang Baru untuk Pertumbuhan Ekonomi</h4>
+              <small>10 jam lalu</small>
+            </div></a
+          >
+          <a href="detail.html?id=14" class="pop-item"
+            ><span class="pop-no">4</span>
+            <div>
+              <h4>Pendidikan Berkualitas untuk Masa Depan Indonesia</h4>
+              <small>1 hari lalu</small>
+            </div></a
+          >
+          <a href="detail.html?id=15" class="pop-item"
+            ><span class="pop-no">5</span>
+            <div>
+              <h4>Kolaborasi Pemerintah dan Masyarakat Perkuat Pembangunan</h4>
+              <small>1 hari lalu</small>
+            </div></a
+          >
+        </aside>
+      </section>
+
+      <!-- BERITA TERBARU -->
+      <section class="news-full">
+        <div class="news-main" id="berita">
+          <div class="section-heading">
+            <h2>BERITA TERBARU</h2>
+            <a href="#berita" data-filter="Semua">LIHAT SEMUA →</a>
+          </div>
+          <div class="tabs" id="tabs">
+            <button class="tab active" data-filter="Semua">Semua</button>
+            <button class="tab" data-filter="Politik">Politik</button>
+            <button class="tab" data-filter="Nasional">Nasional</button>
+            <button class="tab" data-filter="Daerah">Daerah</button>
+            <button class="tab" data-filter="Ekonomi">Ekonomi</button>
+            <button class="tab" data-filter="Pendidikan">Pendidikan</button>
+            <button class="tab" data-filter="Teknologi">Teknologi</button>
+          </div>
+          <div class="search-message" id="searchMessage"></div>
+          <div class="news-list" id="newsGrid">
+            <a href="detail.html?id=16" class="news-item" data-cat="Politik"
+              ><img
+                src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=500"
+                alt="Keterbukaan informasi"
+              />
+              <div class="news-info">
+                <span class="cat">Politik</span>
+                <h3>
+                  Keterbukaan Informasi Publik Didorong untuk Perkuat Tata
+                  Kelola Pemerintahan
+                </h3>
+                <p>
+                  Akses informasi yang mudah dinilai menjaga kepercayaan
+                  masyarakat.
+                </p>
+                <div class="meta">
+                  <span>Harian Momentum</span><span>9 Des 2026</span>
+                </div>
+              </div></a
+            >
+            <a href="detail.html?id=17" class="news-item" data-cat="Teknologi"
+              ><img
+                src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=500"
+                alt="Data terpadu"
+              />
+              <div class="news-info">
+                <span class="cat">Teknologi</span>
+                <h3>
+                  Pemanfaatan Data Terpadu Dinilai Bantu Perencanaan Pembangunan
+                </h3>
+                <p>Data yang akurat membantu program tepat sasaran.</p>
+                <div class="meta">
+                  <span>Harian Momentum</span><span>9 Des 2026</span>
+                </div>
+              </div></a
+            >
+            <a href="detail.html?id=5" class="news-item" data-cat="Teknologi"
+              ><img
+                src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=700"
+                alt="Teknologi digital"
+              />
+              <div class="news-info">
+                <span class="cat">Teknologi</span>
+                <h3>
+                  Transformasi Digital Dinilai Penting untuk Mendukung Pelayanan
+                  Publik
+                </h3>
+                <p>
+                  Perkembangan teknologi membuka peluang bagi peningkatan
+                  pelayanan dan efisiensi pemerintahan.
+                </p>
+                <div class="meta">
+                  <span>Harian Momentum</span><span>9 Des 2026</span>
+                </div>
+              </div></a
+            >
+            <a href="detail.html?id=6" class="news-item" data-cat="Politik"
+              ><img
+                src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=700"
+                alt="Diskusi dan rapat"
+              />
+              <div class="news-info">
+                <span class="cat">Politik</span>
+                <h3>
+                  Sinergi Antar Lembaga Diharapkan Perkuat Program Pembangunan
+                  Nasional
+                </h3>
+                <p>
+                  Kerja sama lintas sektor menjadi bagian penting dalam mencapai
+                  target pembangunan.
+                </p>
+                <div class="meta">
+                  <span>Harian Momentum</span><span>9 Des 2026</span>
+                </div>
+              </div></a
+            >
+            <a href="detail.html?id=7" class="news-item" data-cat="Pendidikan"
+              ><img
+                src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=700"
+                alt="Pendidikan"
+              />
+              <div class="news-info">
+                <span class="cat">Pendidikan</span>
+                <h3>
+                  Peningkatan Kualitas Pendidikan Menjadi Perhatian Berbagai
+                  Pihak
+                </h3>
+                <p>
+                  Pemerataan fasilitas dan peningkatan kompetensi tenaga
+                  pendidik terus didorong.
+                </p>
+                <div class="meta">
+                  <span>Harian Momentum</span><span>8 Des 2026</span>
+                </div>
+              </div></a
+            >
+            <a href="detail.html?id=8" class="news-item" data-cat="Daerah"
+              ><img
+                src="https://images.unsplash.com/photo-1464938050520-ef2270bb8ce8?w=700"
+                alt="Kota dan pembangunan"
+              />
+              <div class="news-info">
+                <span class="cat">Daerah</span>
+                <h3>
+                  Penataan Kawasan Perkotaan Didorong untuk Menciptakan
+                  Lingkungan Nyaman
+                </h3>
+                <p>
+                  Perencanaan wilayah yang baik menjadi bagian dari pembangunan
+                  berkelanjutan.
+                </p>
+                <div class="meta">
+                  <span>Harian Momentum</span><span>8 Des 2026</span>
+                </div>
+              </div></a
+            >
+            <a href="detail.html?id=9" class="news-item" data-cat="Ekonomi"
+              ><img
+                src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700"
+                alt="Ekonomi dan bisnis"
+              />
+              <div class="news-info">
+                <span class="cat">Ekonomi</span>
+                <h3>
+                  Pelaku Usaha Lokal Didorong Memanfaatkan Peluang Ekonomi
+                  Digital
+                </h3>
+                <p>
+                  Digitalisasi dapat membuka akses pasar yang lebih luas bagi
+                  pelaku usaha.
+                </p>
+                <div class="meta">
+                  <span>Harian Momentum</span><span>7 Des 2026</span>
+                </div>
+              </div></a
+            >
+            <a href="detail.html?id=10" class="news-item" data-cat="Nasional"
+              ><img
+                src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=700"
+                alt="Forum diskusi"
+              />
+              <div class="news-info">
+                <span class="cat">Nasional</span>
+                <h3>
+                  Forum Diskusi Publik Bahas Tantangan dan Arah Pembangunan
+                  Indonesia
+                </h3>
+                <p>
+                  Berbagai pandangan disampaikan untuk mendukung kebijakan yang
+                  tepat sasaran.
+                </p>
+                <div class="meta">
+                  <span>Harian Momentum</span><span>7 Des 2026</span>
+                </div>
+              </div></a
+            >
+          </div>
+          <div class="empty" id="emptyState">
+            Belum ada berita yang cocok. Coba kata kunci atau kategori lain.
+          </div>
+        </div>
+      </section>
+
+      <!-- VIDEO MOMENTUM -->
+      <section class="video-section" id="video">
+        <div class="section-heading">
+          <h2>VIDEO MOMENTUM</h2>
+          <a href="#video">LIHAT SEMUA →</a>
+        </div>
+        <div class="video-feature">
+          <a href="detail.html?id=2" class="vf-media">
+            <img
+              src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1000"
+              alt="Kolaborasi pemerintah dan masyarakat"
+            />
+            <span class="play"></span>
+            <div class="vf-caption">
+              <div class="vf-source"><i></i>HARIAN MOMENTUM | VIDEO</div>
+              <h3>Kolaborasi Pemerintah dan Warga Kunci Kemajuan Daerah</h3>
+            </div>
+          </a>
+          <div class="vf-side">
+            <div class="brand-plus">MOMENTUM<b>+</b></div>
+            <h3>
+              Kolaborasi Pemerintah dan Masyarakat Jadi Kunci Kemajuan Daerah
+            </h3>
+            <a href="detail.html?id=2" class="btn-white">Tonton Selengkapnya</a>
+          </div>
+        </div>
+        <div class="reel-wrap">
+          <button
+            class="reel-btn reel-prev"
+            id="reelPrev"
+            aria-label="Sebelumnya"
+          >
+            ‹
+          </button>
+          <div class="reel" id="reel">
+            <a href="detail.html?id=1" class="reel-card"
+              ><img
+                src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=400"
+                alt=""
+              /><span class="reel-badge">MOMENTUM</span>
+              <div class="reel-title">
+                Pemerintah Perkuat Pemerataan Infrastruktur di Berbagai Daerah
+              </div>
+              <span class="reel-dur">03:12</span></a
+            >
+            <a href="detail.html?id=10" class="reel-card"
+              ><img
+                src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=400"
+                alt=""
+              /><span class="reel-badge">MOMENTUM</span>
+              <div class="reel-title">
+                Warga Antusias Ikuti Forum Diskusi Publik Pembangunan
+              </div>
+              <span class="reel-dur">01:45</span></a
+            >
+            <a href="detail.html?id=5" class="reel-card"
+              ><img
+                src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=400"
+                alt=""
+              /><span class="reel-badge">MOMENTUM</span>
+              <div class="reel-title">
+                Transformasi Digital Percepat Layanan Publik
+              </div>
+              <span class="reel-dur">02:10</span></a
+            >
+            <a href="detail.html?id=9" class="reel-card"
+              ><img
+                src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400"
+                alt=""
+              /><span class="reel-badge">MOMENTUM</span>
+              <div class="reel-title">
+                Pelaku Usaha Lokal Manfaatkan Peluang Ekonomi Digital
+              </div>
+              <span class="reel-dur">01:30</span></a
+            >
+            <a href="detail.html?id=8" class="reel-card"
+              ><img
+                src="https://images.unsplash.com/photo-1464938050520-ef2270bb8ce8?w=400"
+                alt=""
+              /><span class="reel-badge">MOMENTUM</span>
+              <div class="reel-title">
+                Penataan Kota: Lingkungan Nyaman untuk Warga
+              </div>
+              <span class="reel-dur">01:56</span></a
+            >
+            <a href="detail.html?id=7" class="reel-card"
+              ><img
+                src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=400"
+                alt=""
+              /><span class="reel-badge">MOMENTUM</span>
+              <div class="reel-title">
+                Kualitas Pendidikan Jadi Perhatian Bersama
+              </div>
+              <span class="reel-dur">01:20</span></a
+            >
+            <a href="detail.html?id=4" class="reel-card"
+              ><img
+                src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=400"
+                alt=""
+              /><span class="reel-badge">MOMENTUM</span>
+              <div class="reel-title">
+                Investasi Baru, Peluang Kerja Terbuka Lebar
+              </div>
+              <span class="reel-dur">02:05</span></a
+            >
+            <a href="detail.html?id=6" class="reel-card"
+              ><img
+                src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=400"
+                alt=""
+              /><span class="reel-badge">MOMENTUM</span>
+              <div class="reel-title">
+                Sinergi Antar Lembaga Perkuat Program Nasional
+              </div>
+              <span class="reel-dur">01:12</span></a
+            >
+            <a href="detail.html?id=12" class="reel-card"
+              ><img
+                src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=400"
+                alt=""
+              /><span class="reel-badge">MOMENTUM</span>
+              <div class="reel-title">Generasi Muda Dorong Kemajuan Daerah</div>
+              <span class="reel-dur">01:48</span></a
+            >
+          </div>
+          <button
+            class="reel-btn reel-next"
+            id="reelNext"
+            aria-label="Berikutnya"
+          >
+            ›
+          </button>
+        </div>
+      </section>
+
+      <!-- SOROTAN MOMENTUM -->
+      <section class="feed-section" id="sorotan">
+        <div class="section-heading">
+          <h2>SOROTAN MOMENTUM</h2>
+          <a href="#berita" data-filter="Semua">LIHAT SEMUA →</a>
+        </div>
+        <div class="feed-wrap">
+          <a href="detail.html?id=1" class="feed-banner">
+            <img
+              src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1000"
+              alt="Pembangunan daerah"
+            />
+            <div class="feed-banner-overlay">
+              <span class="cat-pill">Daerah</span>
+              <h3>Pembangunan Lokal Berdaya, Untuk Kemajuan Nusantara</h3>
+              <div class="meta">
+                <span>Harian Momentum</span><span>9 Des 2026</span>
+              </div>
+            </div>
+          </a>
+          <div class="feed-panel">
+            <a href="detail.html?id=16" class="feed-item"
+              ><div class="feed-text">
+                <span class="cat">Politik</span>
+                <h4>
+                  Keterbukaan Informasi Publik Didorong untuk Perkuat Tata
+                  Kelola Pemerintahan
+                </h4>
+                <small>2 jam lalu</small>
+              </div>
+              <img
+                class="feed-thumb"
+                src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=300"
+                alt=""
+            /></a>
+            <a href="detail.html?id=3" class="feed-item"
+              ><div class="feed-text">
+                <span class="cat">Daerah</span>
+                <h4>
+                  Pembangunan Infrastruktur Daerah Terus Menjadi Prioritas
+                </h4>
+                <small>5 jam lalu</small>
+              </div>
+              <img
+                class="feed-thumb"
+                src="https://images.unsplash.com/photo-1460472178825-e5240623afd5?w=300"
+                alt=""
+            /></a>
+            <a href="detail.html?id=4" class="feed-item"
+              ><div class="feed-text">
+                <span class="cat">Ekonomi</span>
+                <h4>
+                  Investasi dan Pengembangan Ekonomi Diharapkan Buka Peluang
+                  Baru
+                </h4>
+                <small>11 jam lalu</small>
+              </div>
+              <img
+                class="feed-thumb"
+                src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=300"
+                alt=""
+            /></a>
+            <a href="detail.html?id=7" class="feed-item"
+              ><div class="feed-text">
+                <span class="cat">Pendidikan</span>
+                <h4>
+                  Peningkatan Kualitas Pendidikan Menjadi Perhatian Berbagai
+                  Pihak
+                </h4>
+                <small>1 hari lalu</small>
+              </div>
+              <img
+                class="feed-thumb"
+                src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=300"
+                alt=""
+            /></a>
+            <a href="detail.html?id=8" class="feed-item"
+              ><div class="feed-text">
+                <span class="cat">Daerah</span>
+                <h4>
+                  Penataan Kawasan Perkotaan Didorong untuk Menciptakan
+                  Lingkungan Nyaman
+                </h4>
+                <small>2 hari lalu</small>
+              </div>
+              <img
+                class="feed-thumb"
+                src="https://images.unsplash.com/photo-1464938050520-ef2270bb8ce8?w=300"
+                alt=""
+            /></a>
+            <a href="detail.html?id=9" class="feed-item"
+              ><div class="feed-text">
+                <span class="cat">Ekonomi</span>
+                <h4>
+                  Pelaku Usaha Lokal Didorong Memanfaatkan Peluang Ekonomi
+                  Digital
+                </h4>
+                <small>3 hari lalu</small>
+              </div>
+              <img
+                class="feed-thumb"
+                src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=300"
+                alt=""
+            /></a>
+            <a href="detail.html?id=10" class="feed-item"
+              ><div class="feed-text">
+                <span class="cat">Nasional</span>
+                <h4>
+                  Forum Diskusi Publik Bahas Tantangan dan Arah Pembangunan
+                  Indonesia
+                </h4>
+                <small>4 hari lalu</small>
+              </div>
+              <img
+                class="feed-thumb"
+                src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=300"
+                alt=""
+            /></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- BERITA PILIHAN -->
+      <section class="pilihan-section" id="pilihan">
+        <div class="pilihan-head">
+          <h2>Berita Pilihan</h2>
+          <a href="#berita" data-filter="Semua">Selengkapnya ›</a>
+        </div>
+        <div class="pilihan-top">
+          <a href="detail.html?id=2" class="pilihan-main">
+            <div class="pilihan-media">
+              <img
+                src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1000"
+                alt="Kolaborasi pemerintah dan masyarakat"
+              /><span class="badge-video">00:46</span>
+            </div>
+            <span class="pilihan-time">8 menit lalu</span>
+            <h3>
+              Kolaborasi Pemerintah dan Masyarakat Percepat Pembangunan di
+              Berbagai Daerah
+            </h3>
+            <p>
+              Pemerintah bersama warga menyusun langkah bersama untuk
+              mempercepat pemerataan pembangunan, mulai dari infrastruktur dasar
+              hingga layanan publik.
+            </p>
+          </a>
+          <div class="pilihan-side">
+            <a href="detail.html?id=3" class="pilihan-row"
+              ><div class="thumb">
+                <img
+                  src="https://images.unsplash.com/photo-1460472178825-e5240623afd5?w=400"
+                  alt=""
+                />
+              </div>
+              <div>
+                <small>14 menit lalu</small>
+                <h4>
+                  Pembangunan Infrastruktur Daerah Terus Menjadi Prioritas
+                </h4>
+              </div></a
+            >
+            <a href="detail.html?id=5" class="pilihan-row"
+              ><div class="thumb">
+                <img
+                  src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=400"
+                  alt=""
+                />
+              </div>
+              <div>
+                <small>14 menit lalu</small>
+                <h4>
+                  Transformasi Digital Dinilai Penting untuk Mendukung Pelayanan
+                  Publik
+                </h4>
+              </div></a
+            >
+            <a href="detail.html?id=9" class="pilihan-row"
+              ><div class="thumb">
+                <img
+                  src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400"
+                  alt=""
+                /><span class="badge-video">05:00</span>
+              </div>
+              <div>
+                <small>14 menit lalu</small>
+                <h4>
+                  Pelaku Usaha Lokal Didorong Memanfaatkan Peluang Ekonomi
+                  Digital
+                </h4>
+              </div></a
+            >
+          </div>
+        </div>
+        <div class="pilihan-bottom">
+          <a href="detail.html?id=4" class="pilihan-card"
+            ><div class="pc-img">
+              <img
+                src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=500"
+                alt=""
+              />
+            </div>
+            <small>1 jam lalu</small>
+            <h4>
+              Investasi dan Pengembangan Ekonomi Diharapkan Buka Peluang Baru
+            </h4></a
+          >
+          <a href="detail.html?id=7" class="pilihan-card"
+            ><div class="pc-img">
+              <img
+                src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=500"
+                alt=""
+              />
+            </div>
+            <small>2 jam lalu</small>
+            <h4>
+              Peningkatan Kualitas Pendidikan Menjadi Perhatian Berbagai Pihak
+            </h4></a
+          >
+          <a href="detail.html?id=8" class="pilihan-card"
+            ><div class="pc-img">
+              <img
+                src="https://images.unsplash.com/photo-1464938050520-ef2270bb8ce8?w=500"
+                alt=""
+              />
+            </div>
+            <small>3 jam lalu</small>
+            <h4>
+              Penataan Kawasan Perkotaan Didorong untuk Menciptakan Lingkungan
+              Nyaman
+            </h4></a
+          >
+          <a href="detail.html?id=10" class="pilihan-card"
+            ><div class="pc-img">
+              <img
+                src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=500"
+                alt=""
+              />
+            </div>
+            <small>4 jam lalu</small>
+            <h4>
+              Forum Diskusi Publik Bahas Tantangan dan Arah Pembangunan
+              Indonesia
+            </h4></a
+          >
+        </div>
+      </section>
+
+      <!-- SOROTAN -->
+      <section class="pilihan-section sorotan-section" id="sorotan-utama">
+        <div class="pilihan-head">
+          <h2>Sorotan</h2>
+          <a href="#berita" data-filter="Semua">Selengkapnya ›</a>
+        </div>
+        <div class="pilihan-top">
+          <a href="detail.html?id=16" class="pilihan-main">
+            <div class="pilihan-media">
+              <img
+                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=1000"
+                alt="Narasumber"
+              />
+            </div>
+            <span class="pilihan-time">1 hari lalu</span>
+            <h3>Saat Luka Cyberbullying Terus Menghantui Kehidupan Anak</h3>
+            <p>
+              Cyberbullying menghantui anak hingga di rumah. Kenali dampak serta
+              cara melindungi korban sejak dini.
+            </p>
+          </a>
+          <div class="pilihan-side">
+            <a href="detail.html?id=8" class="pilihan-row"
+              ><div class="thumb">
+                <img
+                  src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400"
+                  alt=""
+                />
+              </div>
+              <div>
+                <small>2 hari lalu</small>
+                <h4>
+                  Kisah Dewi Bangkit dari PHK Lewat Bisnis Merapikan Rumah Orang
+                </h4>
+              </div></a
+            >
+            <a href="detail.html?id=7" class="pilihan-row"
+              ><div class="thumb">
+                <img
+                  src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400"
+                  alt=""
+                />
+              </div>
+              <div>
+                <small>2 hari lalu</small>
+                <h4>
+                  Melindungi Anak dari Bullying Dimulai dari Rumah yang
+                  Mendengarkan
+                </h4>
+              </div></a
+            >
+            <a href="detail.html?id=6" class="pilihan-row"
+              ><div class="thumb">
+                <img
+                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400"
+                  alt=""
+                />
+              </div>
+              <div>
+                <small>3 hari lalu</small>
+                <h4>
+                  Mengapa Anak Merundung? Membaca Akar Bullying dari Sisi
+                  Kesehatan Mental
+                </h4>
+              </div></a
+            >
+          </div>
+        </div>
+        <div class="pilihan-bottom">
+          <a href="detail.html?id=10" class="pilihan-card"
+            ><div class="pc-img">
+              <img
+                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=500"
+                alt=""
+              />
+            </div>
+            <small>3 hari lalu</small>
+            <h4>Kampanye Anti-Bullying Digelar di Sekolah-Sekolah Daerah</h4></a
+          >
+          <a href="detail.html?id=7" class="pilihan-card"
+            ><div class="pc-img">
+              <img
+                src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=500"
+                alt=""
+              />
+            </div>
+            <small>3 hari lalu</small>
+            <h4>
+              Peran Guru dan Orang Tua dalam Menciptakan Sekolah Ramah Anak
+            </h4></a
+          >
+          <a href="detail.html?id=12" class="pilihan-card"
+            ><div class="pc-img">
+              <img
+                src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=500"
+                alt=""
+              />
+            </div>
+            <small>4 hari lalu</small>
+            <h4>
+              Generasi Muda Dorong Gerakan Positif Melawan Perundungan Daring
+            </h4></a
+          >
+          <a href="detail.html?id=14" class="pilihan-card"
+            ><div class="pc-img">
+              <img
+                src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=500"
+                alt=""
+              />
+            </div>
+            <small>4 hari lalu</small>
+            <h4>
+              Pendidikan Karakter Jadi Fondasi Pencegahan Kekerasan pada Anak
+            </h4></a
+          >
+        </div>
+      </section>
+
+      <!-- FOTO PILIHAN -->
+      <section class="foto-section" id="foto">
+        <div class="heading-lp">
+          <h2>Foto Pilihan</h2>
+          <a href="#foto">Selengkapnya ›</a>
+        </div>
+        <div class="foto-grid">
+          <a href="detail.html?id=1" class="foto-card big">
+            <img
+              src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=1200"
+              alt=""
+            />
+            <span class="foto-badge"
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <rect x="7" y="3" width="14" height="14" rx="2" />
+                <path d="M3 7v12a2 2 0 0 0 2 2h12" /></svg
+              >5 Foto</span
+            >
+            <div class="foto-caption">
+              Pemerintah Dorong Pemerataan Pembangunan untuk Tingkatkan
+              Kesejahteraan Masyarakat
+            </div>
+          </a>
+          <a href="detail.html?id=10" class="foto-card">
+            <img
+              src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=800"
+              alt=""
+            />
+            <span class="foto-badge"
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <rect x="7" y="3" width="14" height="14" rx="2" />
+                <path d="M3 7v12a2 2 0 0 0 2 2h12" /></svg
+              >7 Foto</span
+            >
+            <div class="foto-caption">
+              Warga Antusias Ikuti Forum Diskusi Publik Pembangunan
+            </div>
+          </a>
+          <a href="detail.html?id=8" class="foto-card">
+            <img
+              src="https://images.unsplash.com/photo-1464938050520-ef2270bb8ce8?w=800"
+              alt=""
+            />
+            <span class="foto-badge"
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <rect x="7" y="3" width="14" height="14" rx="2" />
+                <path d="M3 7v12a2 2 0 0 0 2 2h12" /></svg
+              >14 Foto</span
+            >
+            <div class="foto-caption">
+              Penataan Kawasan Perkotaan Ciptakan Lingkungan Nyaman bagi Warga
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- POLITIK NASIONAL DAERAH -->
+      <section class="kat-section">
+        <div class="kat-grid">
+          <div>
+            <div class="kat-head">
+              <h2>Politik</h2>
+              <a href="#berita" data-filter="Politik">Selengkapnya ›</a>
+            </div>
+            <a href="detail.html?id=16" class="kat-main"
+              ><div class="km-img">
+                <img
+                  src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=700"
+                  alt=""
+                />
+              </div>
+              <small>9 Des 2026</small>
+              <h3>
+                Keterbukaan Informasi Publik Didorong untuk Perkuat Tata Kelola
+                Pemerintahan
+              </h3></a
+            >
+            <div class="kat-list">
+              <a href="detail.html?id=6"
+                ><small>9 Des 2026</small>
+                <h4>
+                  Sinergi Antar Lembaga Diharapkan Perkuat Program Pembangunan
+                  Nasional
+                </h4></a
+              >
+              <a href="detail.html?id=11"
+                ><small>9 Des 2026</small>
+                <h4>
+                  Program Pembangunan Infrastruktur Jadi Sorotan Masyarakat
+                </h4></a
+              >
+              <a href="detail.html?id=1"
+                ><small>8 Des 2026</small>
+                <h4>
+                  Pemerintah Dorong Pemerataan Pembangunan untuk Tingkatkan
+                  Kesejahteraan
+                </h4></a
+              >
+            </div>
+          </div>
+          <div>
+            <div class="kat-head">
+              <h2>Nasional</h2>
+              <a href="#berita" data-filter="Nasional">Selengkapnya ›</a>
+            </div>
+            <a href="detail.html?id=10" class="kat-main"
+              ><div class="km-img">
+                <img
+                  src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=700"
+                  alt=""
+                />
+              </div>
+              <small>7 Des 2026</small>
+              <h3>
+                Forum Diskusi Publik Bahas Tantangan dan Arah Pembangunan
+                Indonesia
+              </h3></a
+            >
+            <div class="kat-list">
+              <a href="detail.html?id=2"
+                ><small>9 Des 2026</small>
+                <h4>
+                  Kolaborasi Pemerintah dan Masyarakat Jadi Kunci Kemajuan
+                  Daerah
+                </h4></a
+              >
+              <a href="detail.html?id=15"
+                ><small>7 Des 2026</small>
+                <h4>
+                  Kolaborasi Pemerintah dan Masyarakat Perkuat Pembangunan
+                </h4></a
+              >
+              <a href="detail.html?id=14"
+                ><small>7 Des 2026</small>
+                <h4>Pendidikan Berkualitas untuk Masa Depan Indonesia</h4></a
+              >
+            </div>
+          </div>
+          <div>
+            <div class="kat-head">
+              <h2>Daerah</h2>
+              <a href="#berita" data-filter="Daerah">Selengkapnya ›</a>
+            </div>
+            <a href="detail.html?id=3" class="kat-main"
+              ><div class="km-img">
+                <img
+                  src="https://images.unsplash.com/photo-1460472178825-e5240623afd5?w=700"
+                  alt=""
+                />
+              </div>
+              <small>8 Des 2026</small>
+              <h3>
+                Pembangunan Infrastruktur Daerah Terus Menjadi Prioritas
+              </h3></a
+            >
+            <div class="kat-list">
+              <a href="detail.html?id=8"
+                ><small>8 Des 2026</small>
+                <h4>
+                  Penataan Kawasan Perkotaan Didorong untuk Menciptakan
+                  Lingkungan Nyaman
+                </h4></a
+              >
+              <a href="detail.html?id=12"
+                ><small>8 Des 2026</small>
+                <h4>Peran Generasi Muda dalam Mendorong Kemajuan Daerah</h4></a
+              >
+              <a href="detail.html?id=9"
+                ><small>7 Des 2026</small>
+                <h4>
+                  Pelaku Usaha Lokal Didorong Memanfaatkan Peluang Ekonomi
+                  Digital
+                </h4></a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BERITA TERKINI -->
+      <section class="pilihan-section terkini-section" id="terkini">
+        <div class="pilihan-head">
+          <h2>Berita Terkini</h2>
+          <a href="#berita" data-filter="Semua">Selengkapnya ›</a>
+        </div>
+        <div class="pilihan-top">
+          <a href="detail.html?id=1" class="pilihan-main">
+            <div class="pilihan-media">
+              <img
+                src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=1000"
+                alt="Pemerintah dorong pemerataan pembangunan"
+              />
+            </div>
+            <span class="pilihan-time">46 menit lalu</span>
+            <h3>
+              Pemerintah Dorong Pemerataan Pembangunan untuk Tingkatkan
+              Kesejahteraan Masyarakat
+            </h3>
+            <p>
+              Berbagai program strategis terus disiapkan untuk mempercepat
+              pembangunan infrastruktur dan meningkatkan kualitas hidup
+              masyarakat.
+            </p>
+          </a>
+          <div class="pilihan-side">
+            <a href="detail.html?id=16" class="pilihan-row"
+              ><div class="thumb">
+                <img
+                  src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=400"
+                  alt=""
+                />
+              </div>
+              <div>
+                <small>47 menit lalu</small>
+                <h4>
+                  Keterbukaan Informasi Publik Didorong untuk Perkuat Tata
+                  Kelola Pemerintahan
+                </h4>
+              </div></a
+            >
+            <a href="detail.html?id=5" class="pilihan-row"
+              ><div class="thumb">
+                <img
+                  src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=400"
+                  alt=""
+                />
+              </div>
+              <div>
+                <small>48 menit lalu</small>
+                <h4>
+                  Transformasi Digital Dinilai Penting untuk Mendukung Pelayanan
+                  Publik
+                </h4>
+              </div></a
+            >
+            <a href="detail.html?id=10" class="pilihan-row"
+              ><div class="thumb">
+                <img
+                  src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=400"
+                  alt=""
+                />
+              </div>
+              <div>
+                <small>50 menit lalu</small>
+                <h4>
+                  Forum Diskusi Publik Bahas Tantangan dan Arah Pembangunan
+                  Indonesia
+                </h4>
+              </div></a
+            >
+          </div>
+        </div>
+        <div class="pilihan-bottom">
+          <a href="detail.html?id=4" class="pilihan-card"
+            ><div class="pc-img">
+              <img
+                src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=500"
+                alt=""
+              />
+            </div>
+            <small>1 jam lalu</small>
+            <h4>
+              Investasi dan Pengembangan Ekonomi Diharapkan Buka Peluang Baru
+            </h4></a
+          >
+          <a href="detail.html?id=3" class="pilihan-card"
+            ><div class="pc-img">
+              <img
+                src="https://images.unsplash.com/photo-1460472178825-e5240623afd5?w=500"
+                alt=""
+              />
+            </div>
+            <small>1 jam lalu</small>
+            <h4>Pembangunan Infrastruktur Daerah Terus Menjadi Prioritas</h4></a
+          >
+          <a href="detail.html?id=7" class="pilihan-card"
+            ><div class="pc-img">
+              <img
+                src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=500"
+                alt=""
+              />
+            </div>
+            <small>2 jam lalu</small>
+            <h4>
+              Peningkatan Kualitas Pendidikan Menjadi Perhatian Berbagai Pihak
+            </h4></a
+          >
+          <a href="detail.html?id=9" class="pilihan-card"
+            ><div class="pc-img">
+              <img
+                src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500"
+                alt=""
+              />
+            </div>
+            <small>3 jam lalu</small>
+            <h4>
+              Pelaku Usaha Lokal Didorong Memanfaatkan Peluang Ekonomi Digital
+            </h4></a
+          >
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer" id="tentang">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <img
+            src="logo_momentum.png"
+            alt="Harian Momentum"
+            class="footer-logo"
+          />
+          <svg class="footer-badge" viewBox="0 0 48 56" aria-label="Trusted">
+            <path
+              d="M24 2 4 10v16c0 14 9 24 20 28 11-4 20-14 20-28V10z"
+              fill="#2f5bea"
+            />
+            <path
+              d="M15 28l7 7 12-14"
+              fill="none"
+              stroke="#fff"
+              stroke-width="4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+        <p class="footer-about">
+          Harian Momentum merupakan media informasi yang menyajikan perkembangan
+          politik, pemerintahan, ekonomi, dan pembangunan untuk masyarakat.
+        </p>
+        <ul class="footer-menu" id="redaksi">
+          <li><a href="#kontak">Kontak</a></li>
+          <li><a href="#redaksi">Redaksi</a></li>
+          <li><a href="#disclaimer">Disclaimer</a></li>
+          <li><a href="#kode-etik">Kode Etik</a></li>
+          <li><a href="#pedoman">Pedoman Media Siber</a></li>
+          <li><a href="#sitemap">Sitemap</a></li>
+          <li><a href="#pengaduan">Form Pengaduan</a></li>
+          <li><a href="#tentang">Tentang Kami</a></li>
+          <li><a href="#karir">Karir</a></li>
+          <li><a href="#koreksi">Hak Jawab dan Koreksi Berita</a></li>
+        </ul>
+        <div class="footer-divider"></div>
+        <div class="footer-bottom">
+          <ul class="footer-sites">
+            <li>
+              <a href="index.html"
+                ><i style="background: #e8421f">M</i>Momentum</a
+              >
+            </li>
+            <li>
+              <a href="#video"><i style="background: #7a3cff">V</i>Momentum+</a>
+            </li>
+            <li>
+              <a href="#foto"><i style="background: #0b9d58">F</i>Foto</a>
+            </li>
+            <li>
+              <a href="#berita"><i style="background: #092f91">B</i>Berita</a>
+            </li>
+            <li>
+              <a href="#sorotan"><i style="background: #111">S</i>Sorotan</a>
+            </li>
+            <li>
+              <a href="#terkini"><i style="background: #f59e0b">T</i>Terkini</a>
+            </li>
+            <li>
+              <a href="#pilihan"><i style="background: #a52a35">P</i>Pilihan</a>
+            </li>
+            <li>
+              <a href="#kontak"><i style="background: #0ea5e9">K</i>Kontak</a>
+            </li>
+          </ul>
+          <div class="footer-social" id="kontak">
+            <b>Connect with us</b>
+            <div class="social-icons">
+              <a href="#" style="background: #e1306c" aria-label="Instagram"
+                >IG</a
+              >
+              <a href="#" style="background: #ff0000" aria-label="YouTube">▶</a>
+              <a href="#" style="background: #3b5998" aria-label="Facebook"
+                >f</a
+              >
+              <a href="#" style="background: #111" aria-label="X">X</a>
+              <a href="#" style="background: #25d366" aria-label="WhatsApp"
+                >WA</a
+              >
+              <a href="#" style="background: #000" aria-label="TikTok">♪</a>
+            </div>
+          </div>
+        </div>
+        <div class="copyright">
+          Copyright © 2026 Harian Momentum.<br />
+          Informasi Politik &amp; Pembangunan. All Right Reserved.
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // MENU MOBILE (lama)
+      const menuToggle = document.getElementById("menuToggle");
+      const navLinks = document.getElementById("navLinks");
+      menuToggle.addEventListener("click", () => {
+        navLinks.classList.toggle("show");
+        menuToggle.textContent = navLinks.classList.contains("show")
+          ? "✕"
+          : "☰";
+      });
+
+      // Tab menu aktif otomatis ke tengah saat digeser
+      function centerActiveNav() {
+        const a = document.querySelector(".nav-links a.active");
+        if (a && navLinks.scrollWidth > navLinks.clientWidth) {
+          navLinks.scrollTo({
+            left: a.offsetLeft - navLinks.clientWidth / 2 + a.offsetWidth / 2,
+            behavior: "smooth",
+          });
+        }
+      }
+
+      // FILTER KATEGORI + PENCARIAN
+      const newsItems = document.querySelectorAll(".news-item");
+      const searchForm = document.getElementById("searchForm");
+      const searchInput = document.getElementById("searchInput");
+      const searchMessage = document.getElementById("searchMessage");
+      const emptyState = document.getElementById("emptyState");
+      const tabs = document.querySelectorAll(".tab");
+      const navAnchors = document.querySelectorAll(".nav-links a[data-filter]");
+      const homeLink = document.querySelector(
+        '.nav-links a[href="index.html"]',
+      );
+
+      let activeFilter = "Semua";
+      let keyword = "";
+
+      function render() {
+        let total = 0;
+        newsItems.forEach((item) => {
+          const okCat =
+            activeFilter === "Semua" || item.dataset.cat === activeFilter;
+          const okKey =
+            !keyword || item.textContent.toLowerCase().includes(keyword);
+          const show = okCat && okKey;
+          item.style.display = show ? "" : "none";
+          if (show) total++;
+        });
+        tabs.forEach((t) =>
+          t.classList.toggle("active", t.dataset.filter === activeFilter),
+        );
+        navAnchors.forEach((a) =>
+          a.classList.toggle("active", a.dataset.filter === activeFilter),
+        );
+        if (homeLink)
+          homeLink.classList.toggle(
+            "active",
+            activeFilter === "Semua" && !keyword,
+          );
+        if (keyword) {
+          searchMessage.style.display = "block";
+          searchMessage.textContent =
+            total + ' berita ditemukan untuk pencarian "' + keyword + '"';
+        } else {
+          searchMessage.style.display = "none";
+        }
+        centerActiveNav();
+        emptyState.style.display = total === 0 ? "block" : "none";
+      }
+
+      document.querySelectorAll("[data-filter]").forEach((el) => {
+        el.addEventListener("click", () => {
+          activeFilter = el.dataset.filter;
+          keyword = "";
+          searchInput.value = "";
+          navLinks.classList.remove("show");
+          menuToggle.textContent = "☰";
+          render();
+        });
+      });
+
+      document.querySelectorAll("[data-keyword]").forEach((el) => {
+        el.addEventListener("click", () => {
+          keyword = el.dataset.keyword.toLowerCase();
+          activeFilter = "Semua";
+          searchInput.value = el.dataset.keyword;
+          render();
+          document
+            .getElementById("berita")
+            .scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      // PARAMETER DARI HALAMAN DETAIL (?kategori=... atau ?cari=...)
+      (function () {
+        const p = new URLSearchParams(location.search);
+        const kat = p.get("kategori");
+        const cari = p.get("cari");
+        if (kat) activeFilter = kat;
+        if (cari) {
+          keyword = cari.toLowerCase().trim();
+          searchInput.value = cari;
+        }
+        if (kat || cari) {
+          render();
+          setTimeout(
+            () =>
+              document
+                .getElementById("berita")
+                .scrollIntoView({ behavior: "smooth" }),
+            150,
+          );
+        }
+      })();
+
+      searchForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        keyword = searchInput.value.toLowerCase().trim();
+        activeFilter = "Semua";
+        render();
+        document
+          .getElementById("berita")
+          .scrollIntoView({ behavior: "smooth" });
+      });
+
+      // CAROUSEL VIDEO
+      (function () {
+        const reel = document.getElementById("reel");
+        const prev = document.getElementById("reelPrev");
+        const next = document.getElementById("reelNext");
+        if (!reel) return;
+        const step = () => Math.max(reel.clientWidth * 0.8, 200);
+        prev.addEventListener("click", () =>
+          reel.scrollBy({ left: -step(), behavior: "smooth" }),
+        );
+        next.addEventListener("click", () =>
+          reel.scrollBy({ left: step(), behavior: "smooth" }),
+        );
+        const update = () => {
+          prev.style.display = reel.scrollLeft <= 4 ? "none" : "grid";
+          next.style.display =
+            reel.scrollLeft + reel.clientWidth >= reel.scrollWidth - 4
+              ? "none"
+              : "grid";
+        };
+        reel.addEventListener("scroll", update, { passive: true });
+        window.addEventListener("resize", update);
+        update();
+      })();
+
+      // DRAWER MENU HP (gaya Liputan6)
+      (function () {
+        const drawer = document.getElementById("drawer");
+        const overlay = document.getElementById("drawerOverlay");
+        const btnMenu = document.getElementById("btnMenu");
+        const btnClose = document.getElementById("drawerClose");
+        const drawerForm = document.getElementById("drawerSearchForm");
+        const drawerInput = document.getElementById("drawerSearchInput");
+
+        function openDrawer() {
+          drawer.classList.add("open");
+          overlay.classList.add("open");
+          document.body.style.overflow = "hidden";
+        }
+        function closeDrawer() {
+          drawer.classList.remove("open");
+          overlay.classList.remove("open");
+          document.body.style.overflow = "";
+        }
+
+        btnMenu.addEventListener("click", openDrawer);
+        btnClose.addEventListener("click", closeDrawer);
+        overlay.addEventListener("click", closeDrawer);
+
+        // semua link di drawer menutup drawer
+        // (filter kategori sudah ditangani handler [data-filter] di atas)
+        drawer
+          .querySelectorAll(".drawer-list a")
+          .forEach((a) => a.addEventListener("click", closeDrawer));
+
+        // pencarian dari drawer
+        drawerForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          keyword = drawerInput.value.toLowerCase().trim();
+          activeFilter = "Semua";
+          searchInput.value = drawerInput.value;
+          render();
+          closeDrawer();
+          document
+            .getElementById("berita")
+            .scrollIntoView({ behavior: "smooth" });
+        });
+      })();
+    </script>
+  </body>
+</html>
