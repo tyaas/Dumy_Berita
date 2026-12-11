@@ -800,6 +800,219 @@
           font-size: 13px;
         }
       }
+
+      /* ===== ANIMASI TAMBAHAN ===== */
+      .scroll-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        width: 0;
+        background: linear-gradient(90deg, var(--red), var(--blue-2));
+        z-index: 999;
+        transition: width 0.1s linear;
+      }
+      /* muncul saat scroll */
+      .reveal {
+        opacity: 0;
+      }
+      .reveal.in {
+        opacity: 1;
+        animation: revealUp 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s)
+          backwards;
+      }
+      .reveal-left.in {
+        animation-name: revealLeft;
+      }
+      .reveal-zoom.in {
+        animation-name: revealZoom;
+      }
+      @keyframes revealUp {
+        from {
+          opacity: 0;
+          transform: translateY(26px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes revealLeft {
+        from {
+          opacity: 0;
+          transform: translateX(-28px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes revealZoom {
+        from {
+          opacity: 0;
+          transform: scale(0.8);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      /* urutan masuk saat halaman dibuka */
+      .breadcrumb,
+      .article .cat-pill,
+      .article h1,
+      .article .meta,
+      .article-img,
+      .caption {
+        animation: revealUp 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+      }
+      .breadcrumb {
+        animation-delay: 0.05s;
+      }
+      .article .cat-pill {
+        animation-delay: 0.12s;
+      }
+      .article h1 {
+        animation-delay: 0.2s;
+      }
+      .article .meta {
+        animation-delay: 0.3s;
+      }
+      .article-img {
+        animation-delay: 0.4s;
+      }
+      .caption {
+        animation-delay: 0.55s;
+      }
+      .article-img img {
+        animation: kenburns 1.6s ease-out both;
+      }
+      @keyframes kenburns {
+        from {
+          transform: scale(1.12);
+        }
+        to {
+          transform: scale(1);
+        }
+      }
+      /* blockquote & judul seksi */
+      .article-body blockquote.in {
+        animation-name: revealLeft;
+      }
+      .pop h2::after {
+        transform-origin: left;
+        transition: transform 0.6s 0.3s;
+      }
+      .pop h2.reveal:not(.in)::after {
+        transform: scaleX(0);
+      }
+      .pilihan-head h2 {
+        background: linear-gradient(var(--red), var(--red)) left bottom/0 2px
+          no-repeat;
+        transition: background-size 0.6s 0.2s;
+      }
+      .pilihan-head.in h2 {
+        background-size: 100% 2px;
+      }
+      /* navbar */
+      .navbar {
+        transition: box-shadow 0.3s;
+      }
+      .navbar.scrolled {
+        box-shadow: 0 6px 18px rgba(9, 47, 145, 0.15);
+      }
+      /* hover */
+      .search-box button,
+      .btn-masuk {
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s,
+          background 0.2s,
+          color 0.2s;
+      }
+      .search-box button:hover,
+      .btn-masuk:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+      }
+      .search-box button:active,
+      .btn-masuk:active {
+        transform: scale(0.96);
+      }
+      .share a,
+      .share button {
+        transition:
+          transform 0.25s,
+          box-shadow 0.25s;
+      }
+      .share a:hover,
+      .share button:hover {
+        transform: translateY(-4px) scale(1.1);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+      }
+      .pop-item {
+        transition: transform 0.3s;
+      }
+      .pop-item:hover {
+        transform: translateX(6px);
+      }
+      .pop-no {
+        transition: transform 0.3s;
+      }
+      .pop-item:hover .pop-no {
+        transform: scale(1.15) rotate(-6deg);
+      }
+      .pilihan-card {
+        transition: transform 0.3s;
+      }
+      .pilihan-card:hover {
+        transform: translateY(-4px);
+      }
+      /* kembali ke atas */
+      .to-top {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        width: 46px;
+        height: 46px;
+        border: none;
+        border-radius: 50%;
+        background: var(--red);
+        color: #fff;
+        font-size: 22px;
+        cursor: pointer;
+        z-index: 150;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(20px);
+        transition: 0.35s;
+      }
+      .to-top.show {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+      }
+      .to-top:hover {
+        background: var(--blue);
+        transform: translateY(-4px);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .reveal,
+        .reveal.in {
+          opacity: 1;
+          animation: none !important;
+        }
+        .breadcrumb,
+        .article .cat-pill,
+        .article h1,
+        .article .meta,
+        .article-img,
+        .caption,
+        .article-img img {
+          animation: none !important;
+        }
+      }
     </style>
   </head>
 
@@ -1252,7 +1465,6 @@
         .querySelectorAll(".nav-links a[data-cat]")
         .forEach((l) => l.classList.toggle("active", l.dataset.cat === a.cat));
 
-      // Isi artikel: ganti paragraf di bawah dengan isi berita asli
       const cat = a.cat.toLowerCase();
       $("aBody").innerHTML =
         "<p class='lead'>Jakarta - " +
@@ -1349,6 +1561,75 @@
         $("btnMenu").addEventListener("click", open);
         $("drawerClose").addEventListener("click", close);
         overlay.addEventListener("click", close);
+      })();
+
+      // ===== ANIMASI TAMBAHAN =====
+      (function () {
+        const bar = document.createElement("div");
+        bar.className = "scroll-progress";
+        document.body.appendChild(bar);
+
+        const topBtn = document.createElement("button");
+        topBtn.className = "to-top";
+        topBtn.setAttribute("aria-label", "Kembali ke atas");
+        topBtn.textContent = "↑";
+        topBtn.addEventListener("click", () =>
+          window.scrollTo({ top: 0, behavior: "smooth" }),
+        );
+        document.body.appendChild(topBtn);
+
+        const navbar = document.querySelector(".navbar");
+        function onScroll() {
+          const h = document.documentElement;
+          const max = h.scrollHeight - h.clientHeight;
+          bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+          topBtn.classList.toggle("show", h.scrollTop > 600);
+          if (navbar) navbar.classList.toggle("scrolled", h.scrollTop > 80);
+        }
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+
+        const groups = [
+          [".article-body p", "stagger"],
+          [".article-body blockquote", "left"],
+          [".share", ""],
+          [".share a, .share button", "zoom-stagger"],
+          [".pop h2", ""],
+          [".pop-item", "stagger"],
+          [".pilihan-head", ""],
+          [".pilihan-card", "stagger"],
+          [".footer-inner > *", "stagger"],
+        ];
+        const targets = [];
+        groups.forEach(([sel, mode]) => {
+          document.querySelectorAll(sel).forEach((el, i) => {
+            el.classList.add("reveal");
+            if (mode === "left") el.classList.add("reveal-left");
+            if (mode === "zoom-stagger") el.classList.add("reveal-zoom");
+            if (mode === "stagger")
+              el.style.setProperty("--d", (i % 4) * 0.08 + "s");
+            if (mode === "zoom-stagger")
+              el.style.setProperty("--d", 0.1 + i * 0.08 + "s");
+            targets.push(el);
+          });
+        });
+
+        if (!("IntersectionObserver" in window)) {
+          targets.forEach((el) => el.classList.add("in"));
+          return;
+        }
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add("in");
+                io.unobserve(e.target);
+              }
+            });
+          },
+          { threshold: 0.1, rootMargin: "0px 0px -30px 0px" },
+        );
+        targets.forEach((el) => io.observe(el));
       })();
     </script>
   </body>
