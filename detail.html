@@ -441,95 +441,97 @@
       /* FOOTER */
       .footer {
         background: #f1f3f6;
-        padding: 36px 0 40px;
+        padding: 44px 0 34px;
         margin-top: 10px;
         color: #8a93a3;
       }
-      .footer-brand {
-        display: flex;
-        align-items: center;
-        gap: 14px;
+      .ft-top {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1.1fr 0.9fr;
+        gap: 36px;
+        align-items: start;
       }
       .footer-logo {
         width: 230px;
         background: transparent;
         object-fit: contain;
       }
-      .footer-badge {
-        width: 40px;
-        height: 46px;
-      }
       .footer-about {
-        margin-top: 14px;
-        font-size: 13px;
-        max-width: 560px;
-      }
-      .footer-menu {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px 36px;
-        margin-top: 28px;
-      }
-      .footer-menu a {
+        margin-top: 16px;
         font-size: 14px;
+        line-height: 1.7;
+        max-width: 420px;
+      }
+      .ft-col {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .ft-col a {
+        font-size: 15px;
+        font-weight: 600;
+        color: #5b6478;
         transition: 0.2s;
       }
-      .footer-menu a:hover {
+      .ft-col a:hover {
+        color: var(--red);
+        padding-left: 4px;
+      }
+      .ft-support h4 {
+        font-size: 20px;
+        font-weight: 800;
+        color: var(--blue-dark);
+        padding-left: 12px;
+        border-left: 5px solid var(--red);
+        line-height: 1.2;
+        margin-bottom: 18px;
+      }
+      .ft-support-box {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      .footer-badge {
+        width: 44px;
+        height: 50px;
+        flex: none;
+      }
+      .ft-support-box a {
+        color: var(--blue-2);
+        font-weight: 700;
+      }
+      .ft-support-box a:hover {
         color: var(--red);
       }
       .footer-divider {
         height: 1px;
         background: #dfe3ea;
-        margin: 26px 0;
+        margin: 30px 0 26px;
       }
-      .footer-bottom {
+      .ft-bottom {
         display: flex;
         justify-content: space-between;
-        align-items: flex-start;
-        gap: 30px;
-      }
-      .footer-sites {
-        display: grid;
-        grid-template-columns: repeat(4, auto);
-        gap: 16px 40px;
-      }
-      .footer-sites a {
-        display: flex;
         align-items: center;
-        gap: 8px;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      .copyright {
         font-size: 14px;
-        transition: 0.2s;
-      }
-      .footer-sites a:hover {
-        color: var(--blue);
-      }
-      .footer-sites i {
-        width: 20px;
-        height: 20px;
-        border-radius: 5px;
-        color: #fff;
-        font-style: normal;
-        font-size: 11px;
-        font-weight: 800;
-        display: grid;
-        place-items: center;
-      }
-      .footer-social b {
-        display: block;
-        font-size: 14px;
-        margin-bottom: 14px;
-        font-weight: 700;
+        font-weight: 600;
+        line-height: 1.6;
       }
       .social-icons {
         display: flex;
-        gap: 10px;
+        gap: 12px;
       }
       .social-icons a {
-        width: 28px;
-        height: 28px;
+        width: 38px;
+        height: 38px;
         border-radius: 50%;
         color: #fff;
-        font-size: 11px;
+        font-size: 13px;
         font-weight: 800;
         display: grid;
         place-items: center;
@@ -537,11 +539,31 @@
       }
       .social-icons a:hover {
         transform: translateY(-3px);
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
       }
-      .copyright {
-        margin-top: 30px;
-        font-size: 13px;
-        line-height: 1.6;
+      @media (max-width: 900px) {
+        .ft-top {
+          grid-template-columns: 1fr 1fr;
+          gap: 30px;
+        }
+        .ft-brand {
+          grid-column: 1 / -1;
+        }
+      }
+      @media (max-width: 700px) {
+        .footer-logo {
+          width: 180px;
+        }
+        .ft-col a {
+          font-size: 14px;
+        }
+        .ft-support {
+          grid-column: 1 / -1;
+        }
+        .ft-bottom {
+          flex-direction: column;
+          align-items: flex-start;
+        }
       }
 
       /* RESPONSIVE */
@@ -561,13 +583,6 @@
       @media (max-width: 900px) {
         .btn-masuk {
           padding: 11px 14px;
-        }
-        .footer-bottom {
-          flex-direction: column;
-        }
-        .footer-sites {
-          grid-template-columns: repeat(2, auto);
-          gap: 14px 40px;
         }
       }
       @media (max-width: 700px) {
@@ -789,15 +804,6 @@
         }
         .pilihan-bottom {
           gap: 12px;
-        }
-        .footer-logo {
-          width: 180px;
-        }
-        .footer-menu {
-          gap: 10px 22px;
-        }
-        .footer-menu a {
-          font-size: 13px;
         }
       }
 
@@ -1093,9 +1099,10 @@
         <ul class="drawer-list">
           <li><a href="index.html">Berita Utama</a></li>
           <li><a href="index.html#terkini">Terkini</a></li>
-          <li><a href="index.html#pilihan">Terpopuler</a></li>
+          <li><a href="index.html#berita-pilihan">Terpopuler</a></li>
+          <li><a href="index.html#ragam">Ragam</a></li>
           <li><a href="index.html#sorotan">Sorotan</a></li>
-          <li><a href="index.html#video">Video</a></li>
+          <li><a href="index.html#berita-pilihan">Pilihan</a></li>
           <li><a href="index.html#foto">Foto Pilihan</a></li>
         </ul>
         <ul class="drawer-list">
@@ -1202,106 +1209,76 @@
     <!-- FOOTER -->
     <footer class="footer" id="tentang">
       <div class="container footer-inner">
-        <div class="footer-brand">
-          <img
-            src="logo_momentum.png"
-            alt="Harian Momentum"
-            class="footer-logo"
-          />
-          <svg class="footer-badge" viewBox="0 0 48 56" aria-label="Trusted">
-            <path
-              d="M24 2 4 10v16c0 14 9 24 20 28 11-4 20-14 20-28V10z"
-              fill="#2f5bea"
+        <div class="ft-top">
+          <div class="ft-brand">
+            <img
+              src="logo_momentum.png"
+              alt="Harian Momentum"
+              class="footer-logo"
             />
-            <path
-              d="M15 28l7 7 12-14"
-              fill="none"
-              stroke="#fff"
-              stroke-width="4"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-        </div>
-        <p class="footer-about">
-          Harian Momentum merupakan media informasi yang menyajikan perkembangan
-          politik, pemerintahan, ekonomi, dan pembangunan untuk masyarakat.
-        </p>
-        <ul class="footer-menu" id="redaksi">
-          <li><a href="#kontak">Kontak</a></li>
-          <li><a href="#redaksi">Redaksi</a></li>
-          <li><a href="#disclaimer">Disclaimer</a></li>
-          <li><a href="#kode-etik">Kode Etik</a></li>
-          <li><a href="#pedoman">Pedoman Media Siber</a></li>
-          <li><a href="#sitemap">Sitemap</a></li>
-          <li><a href="#pengaduan">Form Pengaduan</a></li>
-          <li><a href="#tentang">Tentang Kami</a></li>
-          <li><a href="#karir">Karir</a></li>
-          <li><a href="#koreksi">Hak Jawab dan Koreksi Berita</a></li>
-        </ul>
-        <div class="footer-divider"></div>
-        <div class="footer-bottom">
-          <ul class="footer-sites">
-            <li>
-              <a href="index.html"
-                ><i style="background: #e8421f">M</i>Momentum</a
-              >
-            </li>
-            <li>
-              <a href="index.html#video"
-                ><i style="background: #7a3cff">V</i>Momentum+</a
-              >
-            </li>
-            <li>
-              <a href="index.html#foto"
-                ><i style="background: #0b9d58">F</i>Foto</a
-              >
-            </li>
-            <li>
-              <a href="index.html#berita"
-                ><i style="background: #092f91">B</i>Berita</a
-              >
-            </li>
-            <li>
-              <a href="index.html#sorotan"
-                ><i style="background: #111">S</i>Sorotan</a
-              >
-            </li>
-            <li>
-              <a href="index.html#terkini"
-                ><i style="background: #f59e0b">T</i>Terkini</a
-              >
-            </li>
-            <li>
-              <a href="index.html#pilihan"
-                ><i style="background: #a52a35">P</i>Pilihan</a
-              >
-            </li>
-            <li>
-              <a href="#kontak"><i style="background: #0ea5e9">K</i>Kontak</a>
-            </li>
+            <p class="footer-about">
+              Harian Momentum merupakan media informasi yang menyajikan
+              perkembangan politik, pemerintahan, ekonomi, dan pembangunan untuk
+              masyarakat.
+            </p>
+          </div>
+          <ul class="ft-col" id="redaksi">
+            <li><a href="#tentang">Tentang Kami</a></li>
+            <li><a href="#redaksi">Redaksi</a></li>
+            <li><a href="#kode-etik">Kode Etik</a></li>
+            <li><a href="#karir">Karir</a></li>
+            <li><a href="#sitemap">Sitemap</a></li>
           </ul>
-          <div class="footer-social" id="kontak">
-            <b>Connect with us</b>
-            <div class="social-icons">
-              <a href="#" style="background: #e1306c" aria-label="Instagram"
-                >IG</a
+          <ul class="ft-col">
+            <li><a href="#pedoman">Pedoman Media Siber</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+            <li><a href="#pengaduan">Form Pengaduan</a></li>
+            <li><a href="#koreksi">Hak Jawab dan Koreksi Berita</a></li>
+            <li><a href="#disclaimer">Disclaimer</a></li>
+          </ul>
+          <div class="ft-support">
+            <h4>Support</h4>
+            <div class="ft-support-box">
+              <svg
+                class="footer-badge"
+                viewBox="0 0 48 56"
+                aria-label="Trusted"
               >
-              <a href="#" style="background: #ff0000" aria-label="YouTube">▶</a>
-              <a href="#" style="background: #3b5998" aria-label="Facebook"
-                >f</a
+                <path
+                  d="M24 2 4 10v16c0 14 9 24 20 28 11-4 20-14 20-28V10z"
+                  fill="#2f5bea"
+                />
+                <path
+                  d="M15 28l7 7 12-14"
+                  fill="none"
+                  stroke="#fff"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span
+                >Ada masukan atau koreksi?
+                <a href="#kontak">Hubungi Redaksi</a></span
               >
-              <a href="#" style="background: #111" aria-label="X">X</a>
-              <a href="#" style="background: #25d366" aria-label="WhatsApp"
-                >WA</a
-              >
-              <a href="#" style="background: #000" aria-label="TikTok">♪</a>
             </div>
           </div>
         </div>
-        <div class="copyright">
-          Copyright © 2026 Harian Momentum.<br />
-          Informasi Politik &amp; Pembangunan. All Right Reserved.
+        <div class="footer-divider"></div>
+        <div class="ft-bottom" id="kontak">
+          <div class="copyright">
+            Copyright © 2026 Harian Momentum. All Right Reserved.
+          </div>
+          <div class="social-icons">
+            <a href="#" style="background: #111" aria-label="X">X</a>
+            <a href="#" style="background: #e1306c" aria-label="Instagram"
+              >IG</a
+            >
+            <a href="#" style="background: #000" aria-label="TikTok">♪</a>
+            <a href="#" style="background: #3b5998" aria-label="Facebook">f</a>
+            <a href="#" style="background: #ff0000" aria-label="YouTube">▶</a>
+            <a href="#" style="background: #25d366" aria-label="WhatsApp">WA</a>
+          </div>
         </div>
       </div>
     </footer>
